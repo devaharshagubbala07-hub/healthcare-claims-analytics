@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "data_kind": "synthetic",
+  "seed": 20260917,
+  "threshold_dollars": 50000,
+  "annual": [
+    {
+      "year": "2024",
+      "plan": "All plans",
+      "members": 280,
+      "member_months": 3150,
+      "claim_lines": 2404,
+      "allowed_cents": 257571863,
+      "plan_paid_cents": 196398019,
+      "member_paid_cents": 61173844,
+      "zero_claim_members": 22,
+      "high_cost_members": 9,
+      "high_cost_allowed_cents": 89108544,
+      "continuous_members": 227,
+      "continuous_allowed_cents": 225422415,
+      "pmpm": 817.69,
+      "high_cost_share": 34.6,
+      "continuous_pmpm": 827.54
+    },
+    {
+      "year": "2024",
+      "plan": "HDHP",
+      "members": 94,
+      "member_months": 1056,
+      "claim_lines": 800,
+      "allowed_cents": 96584530,
+      "plan_paid_cents": 67608807,
+      "member_paid_cents": 28975723,
+      "zero_claim_members": 8,
+      "high_cost_members": 3,
+      "high_cost_allowed_cents": 32078229,
+      "continuous_members": 77,
+      "continuous_allowed_cents": 82815055,
+      "pmpm": 914.63,
+      "high_cost_share": 33.21,
+      "continuous_pmpm": 896.27
+    },
+    {
+      "year": "2024",
+      "plan": "PPO",
+      "members": 186,
+      "member_months": 2094,
+      "claim_lines": 1604,
+      "allowed_cents": 160987333,
+      "plan_paid_cents": 128789212,
+      "member_paid_cents": 32198121,
+      "zero_claim_members": 14,
+      "high_cost_members": 6,
+      "high_cost_allowed_cents": 57030315,
+      "continuous_members": 150,
+      "continuous_allowed_cents": 142607360,
+      "pmpm": 768.8,
+      "high_cost_share": 35.43,
+      "continuous_pmpm": 792.26
+    },
+    {
+      "year": "2025",
+      "plan": "All plans",
+      "members": 300,
+      "member_months": 3399,
+      "claim_lines": 2615,
+      "allowed_cents": 324661966,
+      "plan_paid_cents": 250165740,
+      "member_paid_cents": 74496226,
+      "zero_claim_members": 23,
+      "high_cost_members": 11,
+      "high_cost_allowed_cents": 109662233,
+      "continuous_members": 248,
+      "continuous_allowed_cents": 275931880,
+      "pmpm": 955.17,
+      "high_cost_share": 33.78,
+      "continuous_pmpm": 927.19
+    },
+    {
+      "year": "2025",
+      "plan": "HDHP",
+      "members": 100,
+      "member_months": 1143,
+      "claim_lines": 898,
+      "allowed_cents": 95627446,
+      "plan_paid_cents": 66938804,
+      "member_paid_cents": 28688642,
+      "zero_claim_members": 8,
+      "high_cost_members": 3,
+      "high_cost_allowed_cents": 29578328,
+      "continuous_members": 84,
+      "continuous_allowed_cents": 84372632,
+      "pmpm": 836.64,
+      "high_cost_share": 30.93,
+      "continuous_pmpm": 837.03
+    },
+    {
+      "year": "2025",
+      "plan": "PPO",
+      "members": 200,
+      "member_months": 2256,
+      "claim_lines": 1717,
+      "allowed_cents": 229034520,
+      "plan_paid_cents": 183226936,
+      "member_paid_cents": 45807584,
+      "zero_claim_members": 15,
+      "high_cost_members": 8,
+      "high_cost_allowed_cents": 80083905,
+      "continuous_members": 164,
+      "continuous_allowed_cents": 191559248,
+      "pmpm": 1015.22,
+      "high_cost_share": 34.97,
+      "continuous_pmpm": 973.37
+    }
+  ],
+  "services": [
+    {
+      "year": "2024",
+      "plan": "All plans",
+      "service_category": "Inpatient",
+      "claim_lines": 31,
+      "allowed_cents": 129771300
+    },
+    {
+      "year": "2024",
+      "plan": "All plans",
+      "service_category": "Outpatient",
+      "claim_lines": 547,
+      "allowed_cents": 74919812
+    },
+    {
+      "year": "2024",
+      "plan": "All plans",
+      "service_category": "Pharmacy",
+      "claim_lines": 969,
+      "allowed_cents": 21313833
+    },
+    {
+      "year": "2024",
+      "plan": "All plans",
+      "service_category": "Emergency",
+      "claim_lines": 85,
+      "allowed_cents": 19753951
+    },
+    {
+      "year": "2024",
+      "plan": "All plans",
+      "service_category": "Professional",
+      "claim_lines": 772,
+      "allowed_cents": 11812967
+    },
+    {
+      "year": "2024",
+      "plan": "HDHP",
+      "service_category": "Inpatient",
+      "claim_lines": 15,
+      "allowed_cents": 53191043
+    },
+    {
+      "year": "2024",
+      "plan": "HDHP",
+      "service_category": "Outpatient",
+      "claim_lines": 179,
+      "allowed_cents": 26077677
+    },
+    {
+      "year": "2024",
+      "plan": "HDHP",
+      "service_category": "Pharmacy",
+      "claim_lines": 327,
+      "allowed_cents": 7243320
+    },
+    {
+      "year": "2024",
+      "plan": "HDHP",
+      "service_category": "Emergency",
+      "claim_lines": 26,
+      "allowed_cents": 6215343
+    },
+    {
+      "year": "2024",
+      "plan": "HDHP",
+      "service_category": "Professional",
+      "claim_lines": 253,
+      "allowed_cents": 3857147
+    },
+    {
+      "year": "2024",
+      "plan": "PPO",
+      "service_category": "Inpatient",
+      "claim_lines": 16,
+      "allowed_cents": 76580257
+    },
+    {
+      "year": "2024",
+      "plan": "PPO",
+      "service_category": "Outpatient",
+      "claim_lines": 368,
+      "allowed_cents": 48842135
+    },
+    {
+      "year": "2024",
+      "plan": "PPO",
+      "service_category": "Pharmacy",
+      "claim_lines": 642,
+      "allowed_cents": 14070513
+    },
+    {
+      "year": "2024",
+      "plan": "PPO",
+      "service_category": "Emergency",
+      "claim_lines": 59,
+      "allowed_cents": 13538608
+    },
+    {
+      "year": "2024",
+      "plan": "PPO",
+      "service_category": "Professional",
+      "claim_lines": 519,
+      "allowed_cents": 7955820
+    },
+    {
+      "year": "2025",
+      "plan": "All plans",
+      "service_category": "Inpatient",
+      "claim_lines": 45,
+      "allowed_cents": 175846230
+    },
+    {
+      "year": "2025",
+      "plan": "All plans",
+      "service_category": "Outpatient",
+      "claim_lines": 599,
+      "allowed_cents": 89618691
+    },
+    {
+      "year": "2025",
+      "plan": "All plans",
+      "service_category": "Pharmacy",
+      "claim_lines": 1024,
+      "allowed_cents": 24022977
+    },
+    {
+      "year": "2025",
+      "plan": "All plans",
+      "service_category": "Emergency",
+      "claim_lines": 89,
+      "allowed_cents": 21673271
+    },
+    {
+      "year": "2025",
+      "plan": "All plans",
+      "service_category": "Professional",
+      "claim_lines": 858,
+      "allowed_cents": 13500797
+    },
+    {
+      "year": "2025",
+      "plan": "HDHP",
+      "service_category": "Inpatient",
+      "claim_lines": 14,
+      "allowed_cents": 45711308
+    },
+    {
+      "year": "2025",
+      "plan": "HDHP",
+      "service_category": "Outpatient",
+      "claim_lines": 203,
+      "allowed_cents": 29122489
+    },
+    {
+      "year": "2025",
+      "plan": "HDHP",
+      "service_category": "Pharmacy",
+      "claim_lines": 354,
+      "allowed_cents": 8313895
+    },
+    {
+      "year": "2025",
+      "plan": "HDHP",
+      "service_category": "Emergency",
+      "claim_lines": 32,
+      "allowed_cents": 7810901
+    },
+    {
+      "year": "2025",
+      "plan": "HDHP",
+      "service_category": "Professional",
+      "claim_lines": 295,
+      "allowed_cents": 4668853
+    },
+    {
+      "year": "2025",
+      "plan": "PPO",
+      "service_category": "Inpatient",
+      "claim_lines": 31,
+      "allowed_cents": 130134922
+    },
+    {
+      "year": "2025",
+      "plan": "PPO",
+      "service_category": "Outpatient",
+      "claim_lines": 396,
+      "allowed_cents": 60496202
+    },
+    {
+      "year": "2025",
+      "plan": "PPO",
+      "service_category": "Pharmacy",
+      "claim_lines": 670,
+      "allowed_cents": 15709082
+    },
+    {
+      "year": "2025",
+      "plan": "PPO",
+      "service_category": "Emergency",
+      "claim_lines": 57,
+      "allowed_cents": 13862370
+    },
+    {
+      "year": "2025",
+      "plan": "PPO",
+      "service_category": "Professional",
+      "claim_lines": 563,
+      "allowed_cents": 8831944
+    }
+  ],
+  "quality": {
+    "raw_rows": 5023,
+    "accepted_rows": 5019,
+    "excluded_rows": 4,
+    "exclusions": {
+      "exact_duplicate": 1,
+      "unknown_member": 1,
+      "outside_enrollment": 1,
+      "cost_components_do_not_balance": 1
+    },
+    "checks": {
+      "source_row_reconciliation": true,
+      "foreign_keys": true,
+      "member_month_reconciliation": true,
+      "cost_component_reconciliation": true,
+      "service_cost_reconciliation": true,
+      "plan_cost_reconciliation": true
+    }
+  }
+}

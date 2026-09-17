@@ -1,0 +1,19 @@
+{
+  "raw_rows": 5023,
+  "accepted_rows": 5019,
+  "excluded_rows": 4,
+  "exclusions": {
+    "exact_duplicate": 1,
+    "unknown_member": 1,
+    "outside_enrollment": 1,
+    "cost_components_do_not_balance": 1
+  },
+  "checks": {
+    "source_row_reconciliation": true,
+    "foreign_keys": true,
+    "member_month_reconciliation": true,
+    "cost_component_reconciliation": true,
+    "service_cost_reconciliation": true,
+    "plan_cost_reconciliation": true
+  }
+}

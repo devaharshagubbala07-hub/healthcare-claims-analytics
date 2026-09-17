@@ -1,0 +1,5 @@
+source_row,claim_id,reason
+5021,C000001,exact_duplicate
+5022,BAD_MEMBER,unknown_member
+5023,BAD_MONTH,outside_enrollment
+5024,BAD_BALANCE,cost_components_do_not_balance

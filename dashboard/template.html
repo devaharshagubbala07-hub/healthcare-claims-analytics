@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims cost explorer | Devaharsha Gubbala</title>
+  <meta name="description" content="Explore a reproducible healthcare claims analytics demonstration using synthetic data, Python and SQL.">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header><a href="https://devaharshagubbala07-hub.github.io/">← Devaharsha Gubbala</a><a href="https://github.com/devaharshagubbala07-hub/healthcare-claims-analytics">View source ↗</a></header>
+  <main id="main">
+    <div class="intro"><span class="label">Portfolio demonstration · Synthetic data</span><h1>Claims cost explorer</h1><p>Compare spending, enrollment and high-cost concentration across two years. Every figure comes from the accompanying Python and SQL pipeline.</p></div>
+    <noscript><p class="notice">Enable JavaScript to use the filters. <a href="https://github.com/devaharshagubbala07-hub/healthcare-claims-analytics/blob/main/outputs/findings.md">Read the static findings on GitHub.</a></p></noscript>
+    <div id="error" class="notice" hidden>We couldn’t load the demonstration. <a href="https://github.com/devaharshagubbala07-hub/healthcare-claims-analytics/blob/main/outputs/findings.md">View the findings on GitHub.</a></div>
+    <div id="explorer" hidden>
+      <form class="filters" aria-label="Analysis filters">
+        <label>Reporting year<select id="year"><option value="2025">2025</option><option value="2024">2024</option></select></label>
+        <label>Plan design<select id="plan"><option>All plans</option><option>PPO</option><option>HDHP</option></select></label>
+        <button type="button" id="reset">Reset filters</button><button type="button" id="download">Download summary CSV</button>
+      </form>
+      <p id="scope" class="scope" aria-live="polite" aria-atomic="true"></p>
+      <section class="metrics" aria-label="Key measures">
+        <article><h2>Allowed cost PMPM</h2><strong id="pmpm"></strong><p id="change"></p></article>
+        <article><h2>Total allowed cost</h2><strong id="allowed"></strong><p>Plan payment + member payment</p></article>
+        <article><h2>Enrolled members</h2><strong id="members"></strong><p id="zero"></p></article>
+        <article><h2>Member-months</h2><strong id="months"></strong><p>Includes months without claims</p></article>
+      </section>
+      <div class="analysis-grid">
+        <section class="panel"><div class="panel-title"><h2>Where the cost sits</h2><span>Share of allowed cost</span></div><ul id="services" class="bars"></ul></section>
+        <section class="panel"><div class="panel-title"><h2>High-cost concentration</h2><span>Observed annual cost ≥ $50,000</span></div><p class="concentration"><strong id="share"></strong><span>of allowed cost</span></p><progress id="concentration" max="100" aria-label="High-cost share of allowed cost"></progress><p id="concentration-note"></p><div class="inset"><h3>Enrollment sensitivity</h3><p id="sensitivity"></p><small>This is a within-year group, not the same cohort followed across both years.</small></div></section>
+      </div>
+      <section class="panel comparison"><h2>Compare both years</h2><p id="comparison-label"></p><div class="table-wrap"><table><caption class="sr-only">Annual cost and enrollment comparison</caption><thead><tr><th scope="col">Measure</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead><tbody id="comparison"></tbody></table></div></section>
+      <section class="quality panel"><div><span class="label">Data quality</span><h2 id="quality-heading"></h2><p id="quality-counts"></p></div><ul id="exclusions"></ul><p class="quality-note">These four defects were deliberately added to the fixture. Counts cover the full input dataset, regardless of the filters above.</p></section>
+      <section class="notes"><h2>Read the numbers with their definitions</h2><div><article><h3>The denominator matters</h3><p>PMPM divides accepted allowed cost by enrollment months, including zero-claim members. Plan averages are weighted by member-months.</p></article><article><h3>The threshold is illustrative</h3><p>High-cost membership is recalculated for the selected year and plan. Partial-year costs are not annualized.</p></article><article><h3>Comparisons are descriptive</h3><p>Changing membership and random service use affect the result. This example does not estimate program savings or establish causes.</p></article></div></section>
+    </div>
+    <footer><p>New portfolio example developed with AI assistance. All records are generated; no client or patient data is used.</p><p><a href="https://github.com/devaharshagubbala07-hub/healthcare-claims-analytics/blob/main/METHODOLOGY.md">Full methodology</a><a href="https://github.com/devaharshagubbala07-hub/healthcare-claims-analytics/blob/main/sql/annual_summary.sql">SQL queries</a><a href="https://github.com/devaharshagubbala07-hub/healthcare-claims-analytics/blob/main/outputs/findings.md">Findings</a></p></footer>
+  </main>
+  <script id="analytics-data" type="application/json">__ANALYTICS_DATA__</script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

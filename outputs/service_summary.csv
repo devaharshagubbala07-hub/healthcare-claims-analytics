@@ -1,0 +1,31 @@
+year,plan,service_category,claim_lines,allowed_cents
+2024,All plans,Inpatient,31,129771300
+2024,All plans,Outpatient,547,74919812
+2024,All plans,Pharmacy,969,21313833
+2024,All plans,Emergency,85,19753951
+2024,All plans,Professional,772,11812967
+2024,HDHP,Inpatient,15,53191043
+2024,HDHP,Outpatient,179,26077677
+2024,HDHP,Pharmacy,327,7243320
+2024,HDHP,Emergency,26,6215343
+2024,HDHP,Professional,253,3857147
+2024,PPO,Inpatient,16,76580257
+2024,PPO,Outpatient,368,48842135
+2024,PPO,Pharmacy,642,14070513
+2024,PPO,Emergency,59,13538608
+2024,PPO,Professional,519,7955820
+2025,All plans,Inpatient,45,175846230
+2025,All plans,Outpatient,599,89618691
+2025,All plans,Pharmacy,1024,24022977
+2025,All plans,Emergency,89,21673271
+2025,All plans,Professional,858,13500797
+2025,HDHP,Inpatient,14,45711308
+2025,HDHP,Outpatient,203,29122489
+2025,HDHP,Pharmacy,354,8313895
+2025,HDHP,Emergency,32,7810901
+2025,HDHP,Professional,295,4668853
+2025,PPO,Inpatient,31,130134922
+2025,PPO,Outpatient,396,60496202
+2025,PPO,Pharmacy,670,15709082
+2025,PPO,Emergency,57,13862370
+2025,PPO,Professional,563,8831944
