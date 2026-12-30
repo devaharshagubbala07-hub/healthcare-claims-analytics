@@ -53,3 +53,22 @@ This example covers a simplified allowed-cost model. It does not implement adjus
 ## Updating the public demo
 
 Run the pipeline and tests, then copy `dashboard/index.html`, `dashboard/dashboard.css` and `dashboard/dashboard.js` into the portfolio website's `demo/` directory. Keep the public demo and repository outputs from the same pipeline run.
+
+## Service contribution to the PMPM change (2026-12-30)
+
+This AI-assisted follow-up uses the existing synthetic outputs to answer a narrower question: **which service categories account for the increase in overall PMPM?** It does not use employer data or establish causal drivers.
+
+| Service category | 2024 PMPM | 2025 PMPM | Change per member-month |
+| --- | ---: | ---: | ---: |
+| Inpatient | $411.97 | $517.35 | +$105.37 |
+| Outpatient | $237.84 | $263.66 | +$25.82 |
+| Pharmacy | $67.66 | $70.68 | +$3.01 |
+| Emergency | $62.71 | $63.76 | +$1.05 |
+| Professional | $37.50 | $39.72 | +$2.22 |
+| **All services** | **$817.69** | **$955.17** | **+$137.48** |
+
+**Finding:** inpatient claim lines account for about 76.6% of the $137.48 overall PMPM increase; outpatient accounts for another 18.8%. Inpatient claim-line frequency rose from 9.84 to 13.24 lines per 1,000 covered member-months, while average allowed cost per inpatient claim line fell from $41,861.71 to $39,076.94. Holding the earlier average cost constant, the frequency component was +$142.24 PMPM; the change in average cost per line, evaluated at the later frequency, contributed −$36.87 PMPM. These components reconcile to the inpatient change before rounding.
+
+**Reproduce:** filter [service_summary.csv](outputs/service_summary.csv) and [annual_summary.csv](outputs/annual_summary.csv) to `All plans`. Divide service allowed cents by 100 and the corresponding year’s member-months (3,150 and 3,399). Sum the service contributions before rounding: service dollars reconcile exactly to both annual cost totals. The displayed rounded components can differ from the rounded total by a cent. For the inpatient bridge, define \(f\) as claim lines per member-month and \(c\) as dollars per claim line; calculate `(f_2025 - f_2024) * c_2024` and `f_2025 * (c_2025 - c_2024)`.
+
+**Next investigation:** validate encounter-level grouping and compare comparable enrollment cohorts before interpreting frequency as utilization. Claim lines are not admissions, and average cost per line can reflect service mix; neither the increase nor the bridge demonstrates medical necessity, price inflation, or avoidable spending.
