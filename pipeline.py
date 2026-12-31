@@ -154,6 +154,25 @@ def run_checks(db, raw_count, rejected, annual, services):
             "exclusions":dict(Counter(r["reason"] for r in rejected)),"checks":checks}
 
 
+def high_cost_sensitivity(db, annual):
+    """Reconcile retained member-years against the original cost and exposure."""
+    sql = (ROOT / "sql/high_cost_sensitivity.sql").read_text()
+    rows = [dict(r) for r in db.execute(sql, {"threshold": THRESHOLD_CENTS})]
+    baseline = {(a["year"], a["plan"]): a for a in annual}
+    if {(r["year"], r["plan"]) for r in rows} != set(baseline):
+        raise ValueError("Sensitivity scopes differ from annual summary")
+    for r in rows:
+        key = r["year"], r["plan"]
+        a = baseline[key]
+        months = r["remaining_months"]
+        cents = r["remaining_allowed_cents"]
+        if (months + r["excluded_months"] != a["member_months"]
+                or cents + a["high_cost_allowed_cents"] != a["allowed_cents"]):
+            raise ValueError(f"Sensitivity reconciliation failed for {key}")
+        r["remaining_pmpm"] = round(cents / months / 100, 2) if months else None
+    return rows
+
+
 def main():
     enrollment, claims = generate_fixture()
     write_csv(ROOT / "data/generated/enrollment.csv", enrollment, ("member_id","month","plan"))
@@ -166,7 +185,8 @@ def main():
     db, rejected = build_database(enrolled, raw)
     annual, services = summarize(db)
     quality = run_checks(db, len(raw), rejected, annual, services)
-    for name, rows in (("annual_summary",annual),("service_summary",services),("excluded_rows",rejected)):
+    sensitivity = high_cost_sensitivity(db, annual)
+    for name, rows in (("high_cost_sensitivity", sensitivity), ("annual_summary",annual),("service_summary",services),("excluded_rows",rejected)):
         write_csv(ROOT / f"outputs/{name}.csv", rows, list(rows[0]))
     payload = {"schema_version":1,"data_kind":"synthetic","seed":SEED,
                "threshold_dollars":THRESHOLD_CENTS//100,"annual":annual,"services":services,"quality":quality}

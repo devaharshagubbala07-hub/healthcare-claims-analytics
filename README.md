@@ -72,3 +72,22 @@ This AI-assisted follow-up uses the existing synthetic outputs to answer a narro
 **Reproduce:** filter [service_summary.csv](outputs/service_summary.csv) and [annual_summary.csv](outputs/annual_summary.csv) to `All plans`. Divide service allowed cents by 100 and the corresponding year’s member-months (3,150 and 3,399). Sum the service contributions before rounding: service dollars reconcile exactly to both annual cost totals. The displayed rounded components can differ from the rounded total by a cent. For the inpatient bridge, define \(f\) as claim lines per member-month and \(c\) as dollars per claim line; calculate `(f_2025 - f_2024) * c_2024` and `f_2025 * (c_2025 - c_2024)`.
 
 **Next investigation:** validate encounter-level grouping and compare comparable enrollment cohorts before interpreting frequency as utilization. Claim lines are not admissions, and average cost per line can reflect service mix; neither the increase nor the bridge demonstrates medical necessity, price inflation, or avoidable spending.
+
+## Did monthly cost still rise without high-cost members?
+
+**Yes, across both plans combined.** In this AI-assisted analysis of synthetic claims, allowed cost per member per month (PMPM) rose **19.0%** after exclusions, versus **16.8%** with everyone included. The plans moved in opposite directions.
+
+| Population after exclusions | 2024 PMPM | 2025 PMPM | Change |
+| --- | ---: | ---: | ---: |
+| All plans | $552.70 | $657.49 | +19.0% |
+| HDHP | $632.41 | $596.65 | −5.7% |
+| PPO | $512.61 | $688.63 | +34.3% |
+
+For each year and plan scope, remove both the allowed costs and covered months of members with at least $50,000 in observed allowed costs. Keep months with no claims. Recalculate eligibility across plans rather than adding plan results: someone who switches plans could exceed the threshold only when combined.
+
+- 2024: exclude 9 members (102 months). Divide $1,684,633.19 by 3,048 remaining months.
+- 2025: exclude 11 members (129 months). Divide $2,149,997.33 by 3,270 remaining months.
+
+Changes use unrounded rates. This compares different annual populations, not the same people over time. It does not establish cause or savings. The next question is whether PPO use per covered month or cost per service changed.
+
+Run `python pipeline.py` to regenerate the [six-row sensitivity table](outputs/high_cost_sensitivity.csv). The [SQL](sql/high_cost_sensitivity.sql) groups member-years before applying the threshold. The pipeline checks costs and months against the annual totals and leaves the rate blank if no months remain.

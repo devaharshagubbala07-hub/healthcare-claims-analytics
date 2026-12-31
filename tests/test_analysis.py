@@ -1,6 +1,6 @@
 """Small hand-calculated cases protect the analysis from plausible-looking errors."""
 import unittest
-from pipeline import build_database, summarize
+from pipeline import build_database, summarize, high_cost_sensitivity
 
 
 def claim(cid, member, amount, month="2025-01"):
@@ -68,6 +68,39 @@ class AnalysisTests(unittest.TestCase):
         c["member_paid_cents"]=1
         _,bad=self.analyze(e,[c])
         self.assertEqual(bad[0]["reason"],"cost_components_do_not_balance")
+
+    def test_partial_year_switcher_crosses_threshold_only_across_plans(self):
+        e = [dict(member_id="A", month="2025-01", plan="PPO"),
+             dict(member_id="A", month="2025-02", plan="HDHP"),
+             dict(member_id="B", month="2025-02", plan="HDHP"),
+             dict(member_id="C", month="2025-01", plan="PPO")]
+        db, bad = build_database(e, [claim("1", "A", 3_000_000),
+                                     claim("2", "A", 2_000_000, "2025-02"),
+                                     claim("3", "C", 20_000)])
+        self.addCleanup(db.close)
+        self.assertFalse(bad)
+        annual, _ = summarize(db)
+        rows = {r["plan"]: r for r in high_cost_sensitivity(db, annual)}
+        combined = rows["All plans"]
+        self.assertEqual(combined["excluded_months"], 2)
+        self.assertEqual(combined["remaining_months"], 2)  # Includes B with no claims.
+        self.assertEqual(combined["remaining_pmpm"], 100)
+        self.assertEqual(rows["PPO"]["remaining_pmpm"], 15100)
+        self.assertEqual(rows["HDHP"]["remaining_pmpm"], 10000)
+        for field in ("allowed_cents", "member_months"):
+            annual[0][field] += 1
+            with self.assertRaisesRegex(ValueError, "reconciliation failed"):
+                high_cost_sensitivity(db, annual)
+            annual[0][field] -= 1
+
+    def test_no_months_remaining_has_no_rate(self):
+        db, _ = build_database([dict(member_id="A", month="2025-01", plan="PPO")],
+                               [claim("1", "A", 5_000_000)])
+        self.addCleanup(db.close)
+        annual, _ = summarize(db)
+        for row in high_cost_sensitivity(db, annual):
+            self.assertEqual(row["remaining_months"], 0)
+            self.assertIsNone(row["remaining_pmpm"])
 
 
 if __name__ == "__main__":
